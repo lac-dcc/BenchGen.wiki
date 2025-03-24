@@ -155,12 +155,12 @@ gcc-14 tends to be more efficient in terms of execution time in some optimizatio
 In more aggressive optimization levels, such as -O2, -O3, and -Ofast, clang-21 starts to compete more with gcc-14, even achieving better execution times in some cases. This may indicate that clang-21 benefits from its more advanced optimizations at higher levels, where techniques such as aggressive inlining, code reordering, and more efficient vectorization are applied.
 </p>
 
-### 3.4.3 Binary Size
+### 3.4.2 Binary Size
 <p style='text-align: justify;'>
 The binary size (represented by the size of the points) generally decreases with space-focused optimizations, such as -Os and -Oz. In performance-focused optimizations (-O3, -Ofast), the binary size tends to increase.
 </p>
 
-### 3.4.5 Conclusion
+### 3.4.3 Conclusion
 <p style='text-align: justify;'>
 we have
 observed situations where clang, at the -O2 level, produces code that
