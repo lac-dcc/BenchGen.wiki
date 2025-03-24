@@ -162,7 +162,7 @@ The binary size (represented by the size of the points) generally decreases with
 
 ### 3.4.3 Conclusion
 <p style='text-align: justify;'>
-we have
+We have
 observed situations where clang, at the -O2 level, produces code that
 runs faster than the code produced at the -O3 optimization level, 
 both compilers produce equally good binaries. Although there
