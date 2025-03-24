@@ -1,6 +1,3 @@
-# Comparing clang and gcc
-
-
 # 1 - Introduction
 <p style='text-align: justify;'>
 This article compares Clang and GCC using three performance metrics:
