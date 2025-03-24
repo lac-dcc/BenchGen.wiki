@@ -64,11 +64,11 @@ For the software environment, the following resources were used:
 ### 2.2.3 Reproducing the Experiments
 
 <p style='text-align: justify;'>
-    To collect the binary size metric, the Linux <strong>size</strong> command was used, collecting only the <strong>text</strong> information from the output, which indicates the size of the binary in bytes.
+    To collect the binary size, the Linux <strong>size</strong> command was used, collecting only the <strong>text</strong> information from the output, which indicates the size of the binary in bytes.
 </p>
 
 <p style='text-align: justify;'>
-To collect compilation time and benchmarking time <a href="https://github.com/sharkdp/hyperfine">Hyperfine</a> was used, which is capable of executing commands in an automated and configurable manner.
+To collect compilation and benchmarking times <a href="https://github.com/sharkdp/hyperfine">Hyperfine</a> was used, which is capable of executing commands in an automated and configurable manner.
 </p>
 
 # 3 - Discussion
@@ -149,15 +149,10 @@ clang-21 shows higher compilation times than gcc-14, possibly due to more comple
 </p>
 
 <p style='text-align: justify;'>
-gcc-14 tends to be more efficient in terms of execution time in some optimizations, particularly in the -O0, -O1, and -Os configurations. The -O0 level, for example, does not apply optimizations, but gcc-14 still shows lower execution times. In -O1 and -Os, which apply light optimizations and focus on reducing binary size, respectively, gcc-14 maintains an advantage, suggesting that its initial optimization heuristics and code compaction techniques are more effective than those of clang-21.
+gcc-14 tends to be more efficient in terms of execution time in some optimizations, particularly in the -O0, -O1, and -Os configurations. The -O0 level, for example, does not apply optimizations, but gcc-14 still shows lower execution times. Gcc tends to outperform clang at the -O1 and -Os optimization levels, suggesting that its initial optimization heuristics and code compaction techniques are more effective than those of clang-21.
 </p>
 <p style='text-align: justify;'>
 In more aggressive optimization levels, such as -O2, -O3, and -Ofast, clang-21 starts to compete more with gcc-14, even achieving better execution times in some cases. This may indicate that clang-21 benefits from its more advanced optimizations at higher levels, where techniques such as aggressive inlining, code reordering, and more efficient vectorization are applied.
-</p>
-
-### 3.4.2 Correlation between Execution Time and Compilation Time
-<p style='text-align: justify;'>
-More aggressive optimizations (-O3, -Ofast) result in lower execution times but at a higher compilation cost. On the other hand, the -O0 level has higher execution times, as it does not apply optimizations.
 </p>
 
 ### 3.4.3 Binary Size
@@ -167,9 +162,10 @@ The binary size (represented by the size of the points) generally decreases with
 
 ### 3.4.5 Conclusion
 <p style='text-align: justify;'>
-We have observed that gcc-14 has consistently
-outperformed clang-21 in compilation time. At the highest optimization
-levels, both compilers produce equally good binaries. Although there
+we have
+observed situations where clang, at the -O2 level, produces code that
+runs faster than the code produced at the -O3 optimization level, 
+both compilers produce equally good binaries. Although there
 is a very large difference between gcc-14's optimization levels, in
 clang this difference is less evident. In some experiments, we have
 observed clang, at the -O2 optimization level, to produce code that
