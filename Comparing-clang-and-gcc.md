@@ -1,3 +1,7 @@
+<p align="center">
+   <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/compilers_comparation.png">
+</p>
+
 # 1 - Introduction
 <p style='text-align: justify;'>
 This article compares Clang and GCC using three performance metrics:
