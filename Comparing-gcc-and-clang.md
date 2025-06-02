@@ -1,5 +1,5 @@
 <p align="center">
-   <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/compilers_comparation.png">
+   <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparison/compilers_comparison.png">
 </p>
 
 # 1 - Introduction
@@ -87,10 +87,10 @@ All programs and grammars are available in the links below:
 
 | Experiment | Grammar | Program |
 | -------- | -------- | -------- |
-| First Experiment     | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8)     | [first_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparation/src/examples/first_example)     |
-| Second Experiment     | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8)     | [second_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparation/src/examples/second_example)     |
-| Third Experiment     | [ex9](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex9)     | [third_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparation/src/examples/third_example)     |
-| Fourth Experiment     | [ex9](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex9)     | [fourth_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparation/src/examples/fourth_example)     |
+| First Experiment     | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8)     | [first_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparison/src/examples/first_example)     |
+| Second Experiment     | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8)     | [second_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparison/src/examples/second_example)     |
+| Third Experiment     | [ex9](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex9)     | [third_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparison/src/examples/third_example)     |
+| Fourth Experiment     | [ex9](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex9)     | [fourth_example](https://github.com/lac-dcc/benchMetrics/tree/main/data/compilers_comparison/src/examples/fourth_example)     |
 
 
 
@@ -100,7 +100,7 @@ All programs and grammars are available in the links below:
 
 </p>
 
-![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/results/ex1_8.png)
+![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparison/results/ex1_8.png)
 
 <center style="font-size:12px;"><strong>Figure 1: Compilation and Execution Time by Optimization Level with 8 iterations</strong></center></br></br></br>
 
@@ -112,7 +112,7 @@ All programs and grammars are available in the links below:
 
 </p>
 
-![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/results/ex1_10.png)
+![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparison/results/ex1_10.png)
 
 <center style="font-size:12px;"><strong>Figure 2: Compilation and Execution Time by Optimization Level with 10 iterations</strong></center></br></br></br>
 
@@ -124,7 +124,7 @@ All programs and grammars are available in the links below:
 
 </p>
 
-![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/results/ex2_8.png)
+![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparison/results/ex2_8.png)
 
 <center style="font-size:12px;"><strong>Figure 3: Compilation and Execution Time by Optimization Level with 8 iterations</strong></center></br></br></br>
 
@@ -136,7 +136,7 @@ All programs and grammars are available in the links below:
 
 </p>
 
-![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparation/results/ex2_10.png)
+![](https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/compilers_comparison/results/ex2_10.png)
 
 <center style="font-size:12px;"><strong>Figure 4: Compilation and Execution Time by Optimization Level with 10 iterations</strong></center></br></br></br>
 
