@@ -6,20 +6,20 @@
 
 # 1 Introduction
 
-This article aims to present the asymptotic behavior of two compilers: Clang and GCC.
+This article compares the asymptotic behavior of two compilers: Clang and GCC. The asymptotic behavior of an algorithm is a function that determines how the running time of this algorithm varies with the size of its input. In the case of a compiler, we are interested in observing the variation of compilation time as a function of the size of the compiled program.
 
-For Clang, the metrics evaluated were:
+We divide the analysis of clang into three parts (for no reason other than it was easy to do it):
 
 * Frontend: <code>clang-time</code>
 * Middle-End: <code>opt-time</code>
 * Backend: <code>llc-time</code>
 
-For GCC, the metrics evaluated were:
+For GCC, we analyze the entire compilation chain as one tool, using two metrics:
 
 * Compilation Time
 * Execution Time
 
-To analyze the asymptotic behavior, we generated a set of programs of different sizes from 10KB to 70KB.
+To analyze the asymptotic behavior of these compilers, we generated a set of programs of different sizes, ranging from 10KB to 70KB. These programs were produced via BenchGen with a single L-System grammar. Thus, they are more or less similar in semantics, except that they are increasingly larger.
 
 # 2 Methodology
 
@@ -83,7 +83,7 @@ All programs and grammars are available in the links below:
 | GCC Experiment   | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8) |
 | Clang Experiment | [ex8](https://github.com/lac-dcc/BenchGen/tree/main/src/gen/examples/ex8) |
 
-To analyze the results obtained in the experiments, two research questions will be answered:
+This experiment gives us the material to answer two research questions:
 
 *RQ3: What is the asymptotic behavior of different phases of the Clang compiler process?*
 
@@ -100,10 +100,10 @@ To analyze the results obtained in the experiments, two research questions will 
 </strong></center></br></br></br>
 
 <p style='text-align: justify;'>
-    <strong>Figure 1</strong> shows that the compilation time for <code>-O3</code> and <code>O3 -fast-math</code> is asymptotically the same and increases almost linearly, a pattern also seen at other optimization levels. Despite offering reduced runtime, levels <code>O3</code> and <code>O3 -fast-math</code> exhibit long compilation times and large binary sizes, approaching values observed for <code>O0</code>. On the other hand, <code>O0</code> shows a large binary size but shorter compilation time than all other optimization levels. However, runtime is also worse. Intermediate levels <code>O1</code> and <code>O2</code> show similar asymptotic behavior and yield better results than <code>O3</code> and <code>O3 -fast-math</code>, especially in terms of binary size.
+    <strong>Figure 1</strong> shows that the compilation time for <code>-O3</code> and <code>O3 -fast-math</code> is asymptotically the same and increases almost linearly, a pattern also seen at other optimization levels. Despite offering reduced runtime, levels <code>O3</code> and <code>O3 -fast-math</code> exhibit long compilation times and large binary sizes, approaching values observed for <code>O0</code>. On the other hand, <code>O0</code> yields large binary sizes but shorter compilation times than all other optimization levels. However, runtime is also worse. Intermediate levels <code>O1</code> and <code>O2</code> show similar asymptotic behavior and yield better results than <code>O3</code> and <code>O3 -fast-math</code>, especially in terms of binary size.
 </p>
 
-Figure 2 shows the results obtained:
+Figure 2 shows the asymptotic behavior of opt:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/asymptotic_behavior/data/clang_opt.png">
@@ -125,10 +125,10 @@ Figure 2 shows the results obtained:
 <strong>Figure 3</strong> shows the asymptotic behavior of the Clang backend (<code>llc</code>). A similar linear pattern is seen for <code>-O1</code>, <code>-O2</code>, <code>-O3</code>, and <code>-O3 -fast-math</code>, but with steeper curves than <code>-O0</code>. This is expected, as <code>-O0</code> performs minimal analysis during assembly code generation, while higher optimization levels include complex transformations.
 </p>
 
-### 3.1.1 Conclusions
+### 3.1.1 Final Remarks - clang
 
 <p style='text-align: justify;'>
-    Based on the observations from <code>Figures 1</code>, <code>2</code>, and <code>3</code>, we conclude that different optimization levels of the Clang compiler affect compile time, execution time, and binary size. Higher levels like <code>-O3</code> and <code>-O3 -fast-math</code> improve runtime performance but incur high compilation times and large binaries, comparable to <code>-O0</code>. In contrast, <code>-O0</code> results in fast compilation but poor execution performance and large binaries. Intermediate levels like <code>-O1</code> and <code>-O2</code> provide a good trade-off between compile time and performance. In particular, <code>-O1</code> yields smaller binaries and faster compilation, while <code>-O2</code> balances runtime optimization with compilation cost.
+    Based on the observations from <code>Figures 1</code>, <code>2</code>, and <code>3</code>, we conclude that different optimization levels of the Clang compiler show linear behavior. Higher levels like <code>-O3</code>strong> and <code>-O3 -fast-math</code> improve runtime performance but incur high compilation times and large binaries, comparable to <code>-O0</code>. In contrast, <code>-O0</code> results in fast compilation but poor execution performance and large binaries. Intermediate levels like <code>-O1</code> and <code>-O2</code> provide a good trade-off between compile time and performance. In particular, <code>-O1</code> yields smaller binaries and faster compilation, while <code>-O2</code> balances runtime optimization with compilation cost.
 </p>
 
 ## 3.2 RQ4: What is the asymptotic behavior of the compilation and execution time of the GCC compiler?
@@ -156,5 +156,5 @@ In <strong>Figure 4</strong>, we see the compilation time at different optimizat
 ### 3.2.1 Conclusions
 
 <p style='text-align: justify;'>
-    The analysis of <strong>Figures 4</strong> and <strong>5</strong> shows that the choice of optimization level directly impacts compilation time, binary size, and execution time, especially as program size increases. For small programs, the performance benefits of optimizations are negligible and do not justify the added compilation cost. As program size grows, optimizations like <code>-O3</code>code> offer better execution performance, while <code>-Os</code> stands out for reducing binary size—albeit with a high compile time. <code>-O1</code> and <code>-Og</code> behave similarly and are good compromises between performance and compilation time. Therefore, the optimization level should be chosen based on program size and goals whether performance, binary size, or compile speed.
+    The analysis of <strong>Figures 4</strong> and <strong>5</strong> shows that the running time of the different optimization levels of gcc are likely to vary linearly with the size of programs. For small programs, the performance benefits of optimizations are negligible and do not justify the added compilation cost. As program size grows, optimizations like <code>-O3</code>code> offer better execution performance, while <code>-Os</code> stands out for reducing binary size—albeit with a high compile time. <code>-O1</code> and <code>-Og</code> behave similarly and are good compromises between performance and compilation time. Therefore, the optimization level should be chosen based on program size and goals whether performance, binary size, or compile speed.
 </p>
