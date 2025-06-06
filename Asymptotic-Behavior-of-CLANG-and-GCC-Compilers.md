@@ -103,7 +103,7 @@ This experiment gives us the material to answer two research questions:
     <strong>Figure 1</strong> shows that the compilation time for <code>-O3</code> and <code>O3 -fast-math</code> is asymptotically the same and increases almost linearly, a pattern also seen at other optimization levels. Despite offering reduced runtime, levels <code>O3</code> and <code>O3 -fast-math</code> exhibit long compilation times and large binary sizes, approaching values observed for <code>O0</code>. On the other hand, <code>O0</code> yields large binary sizes but shorter compilation times than all other optimization levels. However, runtime is also worse. Intermediate levels <code>O1</code> and <code>O2</code> show similar asymptotic behavior and yield better results than <code>O3</code> and <code>O3 -fast-math</code>, especially in terms of binary size.
 </p>
 
-Figure 2 shows the asymptotic behavior of opt:
+Figure 2 shows the asymptotic behavior of <code>opt</code>:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/asymptotic_behavior/data/clang_opt.png">
@@ -153,8 +153,8 @@ In <strong>Figure 4</strong>, we see the compilation time at different optimizat
     <strong>Figure 5</strong> analyzes GCC’s asymptotic behavior with respect to execution time across optimization levels. Up to about 20KB for <code>-Os</code> and 30KB for other levels, execution time does not vary significantly, indicating that small programs do not benefit much from optimization. In fact, the extra compilation time might be unjustified for such small gains. Above 30KB, as expected, <code>-O0</code> performs worst at runtime, while <code>-O3</code> performs best. Levels <code>-O1</code> and <code>-Og</code> show nearly identical results in both compilation and execution time, suggesting no statistical difference between them.
 </p>
 
-### 3.2.1 Conclusions
+### 3.2.1 Final Remarks - gcc
 
 <p style='text-align: justify;'>
-    The analysis of <strong>Figures 4</strong> and <strong>5</strong> shows that the running time of the different optimization levels of gcc are likely to vary linearly with the size of programs. For small programs, the performance benefits of optimizations are negligible and do not justify the added compilation cost. As program size grows, optimizations like <code>-O3</code>code> offer better execution performance, while <code>-Os</code> stands out for reducing binary size—albeit with a high compile time. <code>-O1</code> and <code>-Og</code> behave similarly and are good compromises between performance and compilation time. Therefore, the optimization level should be chosen based on program size and goals whether performance, binary size, or compile speed.
+    The analysis of <strong>Figures 4</strong> and <strong>5</strong> shows that the running time of the different optimization levels of gcc are likely to vary linearly with the size of programs. For small programs, the performance benefits of optimizations are negligible and do not justify the added compilation cost. As program size grows, optimizations like <code>-O3</code> offer better execution performance, while <code>-Os</code> stands out for reducing binary size—albeit with a high compile time. <code>-O1</code> and <code>-Og</code> behave similarly and are good compromises between performance and compilation time. Therefore, the optimization level should be chosen based on program size and goals whether performance, binary size, or compile speed.
 </p>
