@@ -1,5 +1,5 @@
 
-<img width="1536" height="1024" alt="8" src="https://github.com/user-attachments/assets/1165ea8e-1b42-4e4f-b142-3873a087642b" />
+<img width="1024" height="1024" alt="8" src="https://github.com/user-attachments/assets/1165ea8e-1b42-4e4f-b142-3873a087642b" />
 
 
 BenchGen currently has a beta version that supports the creation of benchmarks for different programming languages such as **C, C++, Go, and Julia**.  
