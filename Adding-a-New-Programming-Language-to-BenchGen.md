@@ -1,4 +1,5 @@
 
+
 <img width="1124" height="700" alt="8" src="https://github.com/user-attachments/assets/1165ea8e-1b42-4e4f-b142-3873a087642b" />
 
 # Adding a New Programming Language to BenchGen
@@ -290,6 +291,15 @@ For the software environment, the following resources were used:
 |CPP      | g++       | [13.3.0](https://gcc.gnu.org/gcc-13/) |
 |GO       | go        | [1.25.0](https://tip.golang.org/doc/go1.25/)      |
 |JULIA    | julia     | [1.11.6](https://docs.julialang.org/en/v1/NEWS/)  |
+
+
+| Language |Program |Iterations |
+|---------| ------- |------- |
+|C        | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_c) |9 |
+|CPP Vector     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_vector) |9 |
+|CPP Array     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_array) |9 |
+|GO       | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_go)      |9 |
+|JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_julia)  |9 |
 
 ### 2.2.3 Reproducing the Experiments
 
