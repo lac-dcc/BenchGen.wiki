@@ -13,8 +13,9 @@ The program's path execution flow defines the logical order and behavior of a pr
 <p align="center">
 <img src="https://github.com/user-attachments/assets/764f8c8a-4c21-4501-a56d-2977222dd1f0">
 </p>
-<center style="font-size:12px;"><strong>Figure 1: .
+<center style="font-size:12px;"><strong>Figure 1: Binary mapping representation of execution paths in conditional code in a CFG.
 </strong></center></br></br></br>
+
 
 In the code of **Figure 1**, we have some control structures (if) that define a new path to be followed upon successful verification. It is not difficult to perceive that depending on the value of the variable controlling the execution flow (in this case, PATH), we can have a program that executes faster or slower.
 
@@ -117,21 +118,25 @@ As the number of bit inversions in PATH increases, however, the executed control
 
 *Profile Overfitting*: The unexpected case arises in Generation 9. Here, PGO generates a very large speedup when execution follows the training path (more than 2.2×). However, as the path diverges, the optimized binary becomes slower than its unprofiled counterpart. This behavior suggests a case of profile overfitting: because PGO directs optimizations towards the observed hot path, the code in unprofiled paths may suffer from unfavorable decisions.
 
-<p align="center"> <img src="https://github.com/user-attachments/assets/95cb3331-1019-452c-ad65-c2e3a43a899e"> </p> <center style="font-size:12px;"><strong>Figure 2: .</strong></center></br></br></br>
+<p align="center"> <img src="https://github.com/user-attachments/assets/95cb3331-1019-452c-ad65-c2e3a43a899e"> </p> <center style="font-size:12px;"><strong>Figure 2: The impact of profile guided optimizations on clang -O2.</strong></center></br></br></br>
+
 
 Reading the performance counters (perf counters), we observe in <strong>Figure 3</strong> that the impact of profiling is ambivalent, depending on the iteration. In all iterations (6, 7, 8, and 9), the use of the profile introduces an initial overhead manifested by CPU cycle peaks. In iterations 6, 7, and 8, after the initial drop, the performance of both cases stabilizes, suggesting that profiling did not bring gains for these programs. The scenario changes in Iteration 9, where optimization with profiling demonstrates superior performance, requiring approximately 10% fewer CPU cycles. This indicates that while the profiling phase always adds initial cost, in some cases it enables optimizations that result in resource savings.
 
-<p align="center"> <img src="https://github.com/user-attachments/assets/49574324-22ef-4058-8001-190d322a3d66"> </p> <center style="font-size:12px;"><strong>Figure 3: . </strong></center></br></br></br>
+<p align="center"> <img src="https://github.com/user-attachments/assets/49574324-22ef-4058-8001-190d322a3d66"> </p> <center style="font-size:12px;"><strong>Figure 3: The impact of profile guided optimizations on clang -O2 in terms of CPU Cycle. </strong></center></br></br></br>
+
 
 We also observed that the program optimized with profile data presents more cache references and misses than the program optimized without them, as shown in <strong>Figure 4</strong> and <strong>Figure 5</strong>, as the test path diverges from the training path. The branch miss rate, on the other hand, does not show a large variation with the path divergence.
 
-<p align="center"> <img src="https://github.com/user-attachments/assets/cb94d4fa-1f95-4c37-8d79-c698910172bb"> </p> <center style="font-size:12px;"><strong>Figure 4: . </strong></center></br></br></br>
+<p align="center"> <img src="https://github.com/user-attachments/assets/cb94d4fa-1f95-4c37-8d79-c698910172bb"> </p> <center style="font-size:12px;"><strong>Figure 4: The impact of profile guided optimizations on clang -O2 in terms of Cache Miss. </strong></center></br></br></br></br></br>
+
 
 A plausible explanation for this effect is the difference in the number of inlined functions with and without profile data. Clang/LLVM makes inlining decisions at the call site level. A function call along the hot path may be aggressively inlined, while the same call on a cold path may not be inlined, leading to inconsistencies in call overhead, code size, and optimization opportunities.
 
 Combined with profile-driven code layout and branch prediction, these selective optimizations can make unprofiled paths slower than in a neutral binary (without PGO). Thus, Generation 9 highlights a limitation of PGO: while it can offer substantial performance gains when training inputs are representative, it can degrade performance when the profile data overfits a restricted subset of execution paths.
 
-<p align="center"> <img src="https://github.com/user-attachments/assets/3066c65e-0969-405b-89b0-dbc380b927f2"> </p> <center style="font-size:12px;"><strong>Figure 5: . </strong></center></br></br></br>
+<p align="center"> <img src="https://github.com/user-attachments/assets/3066c65e-0969-405b-89b0-dbc380b927f2"> </p> <center style="font-size:12px;"><strong>Figure 5: The impact of profile guided optimizations on clang -O2 in terms of Cache Reference. </strong></center></br></br></br>
+
 
 The results demonstrate that PGO offers performance gains when the training profiles accurately reflect the real execution scenarios. However, when there is divergence between the profiled and tested paths, performance can worsen due to the overfitting of optimizations. This highlights that the success of PGO heavily depends on the quality and representativeness of the profile data used.
 </div>
