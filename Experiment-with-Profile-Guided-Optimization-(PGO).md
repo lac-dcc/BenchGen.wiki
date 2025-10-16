@@ -1,5 +1,3 @@
-# Experiment with Profile Guided Optimization (PGO)
-
 ## 1 - Introduction
 
 <div style="text-align: justify">
