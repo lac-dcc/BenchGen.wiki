@@ -8,22 +8,22 @@ By offering multiple data structures, GLib allows programmers to select the cont
 
 ## L-System design
 
-There are three essential dimensions we can vary when evaluating a data structure: the number of insertions ($i$), removals ($r$) and _contains_ queries ($c$). Although not impossible, trying to control the exact number of operations using L-Systems isn't very practical. Instead, we can design a grammar template to generate programs that favor some kind of operation:
+There are three essential dimensions to vary when evaluating a data structure: the number of insertions ($i$), removals ($r$), and contains queries ($c$). Controlling the exact number of operations with L-systems is possible but impractical. Instead, we use a grammar template that generates programs biased toward particular operation mixes:
 
 ```
 B = LOOP(CALL(B) C);
 C = B <ops> B;
 ```
 
-Here, `<ops>` is a placeholder for an arbitrary sequence of operations. This is how we control the proportions for each kind of operation. For example:
+Here <ops> is a placeholder for an arbitrary sequence of operations. By filling it with different sequences we control the relative proportions of insertions, removals, and contains queries. Examples:
 
-- `insert contains contains insert contains remove` would generate a contains-heavy program
-- `insert insert insert` generates a program that only performs insertions
-- `insert contains removes` corresponds to a program that performs each operation the same number of times
+- `insert contains contains insert contains remove`: contains-heavy program
+- `insert insert insert`: program that only performs insertions
+- `insert contains removes`: program that performs each operation the same number of times
 
-For each data structure, we iterate all parameters ($i$, $r$ and $c$) through 6 values ($0$, $2$, $4$, $6$, $8$ and $10$) and generate a grammar by filling the `<ops>` placeholder with a sequence with that number of operations in random order. This corresponds to $6^3 = 216$ programs per container.
+For each container we iterate the parameters ($i$, $r$, $c$) over six values: 0, 2, 4, 6, 8, 10. For each triple we fill <ops> with a sequence containing that many operations in random order, yielding $6^3 = 216$ programs per container.
 
-Another interesting idea is to add a gadget to quickly populate the data structure at the start of the program. This is to avoid programs where the container is mostly empty. We can do that easily with L-Systems by exploiting their exponential growth to generate a bunch of insertion operations quickly:
+To avoid programs where the container remains mostly empty, we add an initialization gadget that quickly populates the container by exploiting L-system exponential growth:
 
 ```
 A0 = A1 A1 A1 A1 A1 A1 A1 A1;
@@ -32,9 +32,9 @@ A2 = A3 A3 A3 A3 A3 A3 A3 A3;
 A3 = insert insert;
 ```
 
-This produces $8^3 \cdot 2 = 1024$ insertions. It's important to run benchgen with depth at least $4$ so that this gadget actually produces any operation.
+This produces $8^3 \cdot 2 = 1024$ insertions. It's important to run BenchGen with depth $\geq 4$ so the gadget actually expands into operations.
 
-All that's left is to provide a seed string for our L-System to create a new instance of a container, start our initialization gadget and the grammar template:
+Finally, we provide a seed string to create a container instance, start the initialization gadget, and use the grammar template:
 
 ```
 new A0 B
@@ -42,19 +42,20 @@ new A0 B
 
 ## Measuring
 
-To measure the number of operations that was performed, the generated programs print a string for every operation performed. Importantly, this can be toggled using a compilation flag so that we can also measure the running time without this overhead. In short, we compile every program twice: once to count the number of times each operation was performed and then one more time to measure its time without printfs.
+The generated programs print a string for every operation performed; this allows us to count operations. Printing can be disabled via a compilation flag so we can also measure runtime without I/O overhead. In short, every program is compiled twice: once with prints enabled to count how many times each operation occurred, and once with prints disabled to measure execution time without that overhead.
 
-To actually measure the time, we use [hyperfine](https://github.com/rmlmcfadden/hyperfine) to benchmark the generated programs.
+We use [hyperfine](https://github.com/sharkdp/hyperfine) to benchmark the generated binaries.
 
 # Results and discussion
 
-We can assess the impact of each kind of operation individually. Since there's still other two dimensions, each data point corresponds to the the average execution time of all programs with that number of operations.
+We can assess the impact of each operation type individually. Since there are two other varying dimensions, each plotted data point represents the average execution time of all programs that share the same number of a given operation.
 
 ![Average execution time vs number of operations for all data structures](https://github.com/user-attachments/assets/72d52893-cc95-4320-ad65-1ce1dc215dbe)
 
-As the number of operations grow, hash tables and balanced trees clearly outperform lists, arrays, and queues. Out of these two latter, we can observe that `GList` outperforms `GQueue`. This is expected since `GQueue` is implemented on top of `GList`. At this scale of operations, `GTree` appears consistently faster than `GHashTable`. However, a second experiment with only these two data structures and considering $i$, $r$ and $c$ up to $100$ shows that `GHashTable` eventually overtakes the balanced search tree:
+One curious observation about this first graph is that the average execution time decreases as the number of removals increases. At first glance this seems wrong, but the answer comes from how the data is grouped: programs with many removals tend to leave the container mostly empty, so subsequent operations are faster.
 
-![Average execution time for GHashTable and GTree](https://github.com/user-attachments/assets/1cd120fb-c373-46e7-8b9d-478bb9968901)
+As the number of operations grows, hash tables and balanced trees clearly outperform lists, arrays, and queues. Among those latter containers, `GList` outperforms `GQueue` (which is expected, since `GQueue` is implemented on top of `GList`). At this scale, `GTree` is consistently faster than `GHashTable`. However, when we repeat the experiment using only these two containers and increase $i$, $r$, and $c$ up to 100, `GHashTable` eventually overtakes `GTree`:
 
-This can be explained by the different properties of the two data structures. Balanced search trees guarantee $\mathcal{O}(\log n)$ time per operation, while hash tables typically achieve $\mathcal{O}(1)$ average time at the cost of higher constant factors due to hashing and possible collisions. For smaller workloads, the overhead of maintaining a hash table, such as computing hash values and managing bucket arrays, outweighs the logarithmic costs of tree operations, making GTree faster in practice. As the number of operations grows, however,
-the logarithmic scaling of trees eventually becomes the dominant factor, allowing GHashTable to surpass GTree.
+![Average execution time for `GHashTable` and `GTree`](https://github.com/user-attachments/assets/1cd120fb-c373-46e7-8b9d-478bb9968901)
+
+This behavior follows from the data structures' different properties. Balanced search trees guarantee $\mathcal{O}(\log n)$ time per operation, while hash tables typically achieve $\mathcal{O}(1)$ average time at the cost of higher constant factors (hash computation, bucket management, collision handling). For smaller workloads, the overhead of hashing and bucket management can outweigh the logarithmic costs of tree operations, making `GTree` faster in practice. As the workload grows, logarithmic scaling becomes dominant and `GHashTable`'s average-constant behavior pays off, allowing it to surpass `GTree`.
