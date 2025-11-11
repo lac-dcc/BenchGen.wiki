@@ -273,9 +273,9 @@ To host the experiment, a machine with the following resources was used:
 
 | Resource Type | Details          |
 | ------------- | ---------------- |
-| Processor     | Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz |
-| Memory        | 12GB             |
-| Disk          | 200GB            |
+| Processor     | AMD Ryzen Threadripper 7970X 32-Cores |
+| Memory        | 128GB             |
+| Disk          | 915GB            |
 
 ### 2.2.2 Software
 
@@ -291,15 +291,16 @@ For the software environment, the following resources were used:
 |CPP      | g++       | [13.3.0](https://gcc.gnu.org/gcc-13/) |
 |GO       | go        | [1.25.0](https://tip.golang.org/doc/go1.25/)      |
 |JULIA    | julia     | [1.11.6](https://docs.julialang.org/en/v1/NEWS/)  |
-
+|V        | v         | [0.4.12](https://github.com/vlang/v/releases/tag/0.4.12) |
 
 | Language |Program |Iterations |
 |---------| ------- |------- |
-|C        | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_c) |9 |
-|CPP Vector     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_vector) |9 |
-|CPP Array     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_array) |9 |
-|GO       | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_go)      |9 |
-|JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_julia)  |9 |
+|C        | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_c) |8 |
+|CPP Vector     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_vector) |8 |
+|CPP Array     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_array) |8 |
+|GO       | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_go)      |8 |
+|JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_julia)  |8 |
+|JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_v)  |8 |
 
 ### 2.2.3 Reproducing the Experiments
 
@@ -342,7 +343,7 @@ Compiling C and C++ programs with the <span>-O3</span> flag allows the compiler 
 <p align="center">
 <img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/multilang_comparison/multilang.png">
 </p>
-<center style="font-size:12px;"><strong>Figure 1: Comparison between C, C++, Julia, and Go.
+<center style="font-size:12px;"><strong>Figure 1: Comparison between C, C++, Julia, V, and Go.
 </strong></center></br></br></br>
 
 <p style='text-align: justify;'>
@@ -351,6 +352,10 @@ The <strong>Figure</strong> x-axis represents the number of iterations used to g
     
 <p style='text-align: justify;'>
 Overall, it can be observed that time grows exponentially with program depth, where C and C++ with Array implementations show the best results at all depths, with practically identical performance. This shows that using arrays close to the C model is highly efficient, with little or no additional overhead. Meanwhile, C++ with Vector is significantly slower, reflecting the extra cost associated with dynamic management of <span>std::vector</span>. Even so, it remains competitive compared to other languages such as Go. Julia shows intermediate performance: in the initial depths, but it manages to outperform C++ Vector as the program grows, showing the strong optimization power of its compiler, capable of surpassing g++ <span>-O3</span> optimization in vector-based programs. Finally, Go has the worst performance throughout the experiment, being outperformed by all other languages, especially at higher depths. This can be explained by the greater overhead of its runtime, including memory management and garbage collection.
+</p>
+
+<p style='text-align: justify;'>
+The results show that V (Native) performs worse overall, and the gap becomes more evident as program depth increases. This suggests that the native backend of the V compiler still lacks important optimizations. The absence of typical compiler optimizations such as function inlining, removal of redundant calls, and efficient heap and stack management likely contributes to the observed result. In contrast, V (C Backend) achieves much better performance, with execution times close to those of C and C++ (Array). Its execution time grows in a predictable way and remains competitive even at higher program depths, showing performance similar to Julia and C++ using <span>std::vector</span>.
 </p>
 
 ## Conclusion
