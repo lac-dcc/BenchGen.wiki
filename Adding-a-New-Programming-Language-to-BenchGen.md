@@ -248,7 +248,7 @@ void ProgrammingLanguageGenerator::generateFiles(std::string benchmarkName){
 
 ## Experiments
 
-In this experiment we demonstrate the usability of the multi-language implementation in BenchGen. In this case, we compare 4 languages — C, C++, Julia, and Go — in terms of program execution time.
+In this experiment we demonstrate the usability of the multi-language implementation in BenchGen. In this case, we compare 4 languages — C, C++, Julia, V and Go — in terms of program execution time.
 
 # 2 Methodology
 
