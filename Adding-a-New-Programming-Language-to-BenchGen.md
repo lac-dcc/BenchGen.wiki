@@ -300,7 +300,7 @@ For the software environment, the following resources were used:
 |CPP Array     | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_cpp_array) |8 |
 |GO       | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_go)      |8 |
 |JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_julia)  |8 |
-|JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_v)  |8 |
+|V    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_v)  |8 |
 
 ### 2.2.3 Reproducing the Experiments
 
