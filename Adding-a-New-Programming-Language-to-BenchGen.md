@@ -355,7 +355,7 @@ Overall, it can be observed that time grows exponentially with program depth, wh
 </p>
 
 <p style='text-align: justify;'>
-The results show that V (Native) performs worse overall, and the gap becomes more evident as program depth increases. This suggests that the native backend of the V compiler still lacks important optimizations. The absence of typical compiler optimizations such as function inlining, removal of redundant calls, and efficient heap and stack management likely contributes to the observed result. In contrast, V (C Backend) achieves much better performance, with execution times close to those of C and C++ (Array). Its execution time grows in a predictable way and remains competitive even at higher program depths, showing performance similar to Julia and C++ using <span>std::vector</span>.
+The results show that V (Native) performs worse overall, and the gap becomes more evident as program depth increases. This suggests that the native backend of the V compiler still lacks important optimizations. The absence of typical compiler optimizations such as function inlining, removal of redundant calls, and efficient heap and stack management likely contributes to the observed result. In contrast, V (C Backend) achieves much better performance, with execution times close to those of C and C++ (Array) in the iteration number 6. Its execution time grows in a predictable way and remains competitive even at higher program depths, showing performance similar to Julia and C++ using <span>std::vector</span>.
 </p>
 
 ## Conclusion
