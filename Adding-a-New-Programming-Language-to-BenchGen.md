@@ -301,7 +301,8 @@ For the software environment, the following resources were used:
 |GO       | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_go)      |8 |
 |JULIA    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_julia)  |8 |
 |V    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_v)  |8 |
-
+|ODIN    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_odin)  |8 |
+|ZIG   | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_zig)  |8 |
 ### 2.2.3 Reproducing the Experiments
 
 To collect execution time information and other metrics, the Linux command **perf** was used.
