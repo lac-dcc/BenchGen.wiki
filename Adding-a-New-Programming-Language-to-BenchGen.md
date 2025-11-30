@@ -292,6 +292,9 @@ For the software environment, the following resources were used:
 |GO       | go        | [1.25.0](https://tip.golang.org/doc/go1.25/)      |
 |JULIA    | julia     | [1.11.6](https://docs.julialang.org/en/v1/NEWS/)  |
 |V        | v         | [0.4.12](https://github.com/vlang/v/releases/tag/0.4.12) |
+|V        | v         | [0.4.12](https://github.com/vlang/v/releases/tag/0.4.12) |
+|ODIN        | odin         | [dev-2025-11-nightly](https://odin-lang.org/docs/nightly/) |
+|ZIG        | zig         | [0.16.0-dev.1458+755a3d957](https://github.com/ziglang/zig) |
 
 | Language |Program |Iterations |
 |---------| ------- |------- |
