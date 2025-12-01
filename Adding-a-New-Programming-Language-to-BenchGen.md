@@ -351,7 +351,7 @@ Compiling C and C++ programs with the <span>-O3</span> flag allows the compiler 
 </strong></center></br></br></br>
 
 <p style='text-align: justify;'>
-The <strong>Figure</strong> x-axis represents the number of iterations used to generate the program. The higher the iteration, the larger the program size (in lines of code). The y-axis represents the program execution time. Programming languages are represented by lines. "cpp Vector" is the C++ program implemented using the vector data structure (<span>std::vector&lt;int&gt; data;</span>) and "cpp Array" is the C++ program implemented using the array data structure (<span>int *data;</span>).
+The <strong>Figure 1</strong> x-axis represents the number of iterations used to generate the program. The higher the iteration, the larger the program size (in lines of code). The y-axis represents the program execution time. Programming languages are represented by lines. "cpp Vector" is the C++ program implemented using the vector data structure (<span>std::vector&lt;int&gt; data;</span>) and "cpp Array" is the C++ program implemented using the array data structure (<span>int *data;</span>).
 </p>
     
 <p style='text-align: justify;'>
@@ -361,6 +361,17 @@ Overall, it can be observed that time grows exponentially with program depth, wh
 <p style='text-align: justify;'>
 The results show that V (Native) performs worse overall, and the gap becomes more evident as program depth increases. This suggests that the native backend of the V compiler still lacks important optimizations. The absence of typical compiler optimizations such as function inlining, removal of redundant calls, and efficient heap and stack management likely contributes to the observed result. In contrast, V (C Backend) achieves much better performance, with execution times close to those of C and C++ (Array) in the iteration number 6. Its execution time grows in a predictable way and remains competitive even at higher program depths, showing performance similar to Julia and C++ using <span>std::vector</span> and much better than Go — about 59.6% faster!
 </p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/lac-dcc/benchMetrics/refs/heads/main/data/multilang_comparison/execution_time.png">
+</p>
+<center style="font-size:12px;"><strong>Figure 2: Comparison between C, C++, Julia, V, Go, Zig and Odin.
+</strong></center></br></br></br>
+
+<p style='text-align: justify;'><br/><br/>
+The <strong>Figure 2</strong> the focus of the analysis falls on the Zig and Odin languages. Zig exhibits a low median execution time and a very reduced dispersion. Its boxplot is positioned very closely to C++ implementations (such as V (C Backend)), indicating that the Zig compiler is effective at generating optimized machine code, approaching the performance of traditional systems languages. The narrow interquartile range suggests high predictability in its performance. Odin, although still demonstrating a very competitive performance, has its median positioned at a level higher than Zig and Julia, but below Go and C++ (std::Vector). The dispersion observed for Odin is greater than that of Zig, implying superior variability in execution times across test repetitions. The direct comparison between Zig and Odin reveals that, in this execution time benchmark, Zig stands out as the most efficient of the two. Odin, in turn, proves to be a language with robust performance, but with a consistently higher median execution time.
+</p>
+
 
 ## Conclusion
 <p style='text-align: justify;'>
