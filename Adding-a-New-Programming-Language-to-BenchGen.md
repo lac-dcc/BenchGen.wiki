@@ -295,6 +295,7 @@ For the software environment, the following resources were used:
 |V        | v         | [0.4.12](https://github.com/vlang/v/releases/tag/0.4.12) |
 |ODIN        | odin         | [dev-2025-11-nightly](https://odin-lang.org/docs/nightly/) |
 |ZIG        | zig         | [0.16.0-dev.1458+755a3d957](https://github.com/ziglang/zig) |
+|  D      |     ldc2      | [1.42.0](https://github.com/ldc-developers/ldc/releases/) |    
 
 | Language |Program |Iterations |
 |---------| ------- |------- |
@@ -306,6 +307,8 @@ For the software environment, the following resources were used:
 |V    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_v)  |8 |
 |ODIN    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_odin)  |8 |
 |ZIG   | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_zig)  |8 |
+| D    | [program](https://github.com/lac-dcc/benchMetrics/tree/main/data/multilang_comparison/program_d) | 8 |
+
 ### 2.2.3 Reproducing the Experiments
 
 To collect execution time information and other metrics, the Linux command **perf** was used.
@@ -369,7 +372,7 @@ The results show that V (Native) performs worse overall, and the gap becomes mor
 </strong></center></br></br></br>
 
 <p style='text-align: justify;'><br/><br/>
-The <strong>Figure 2</strong> the focus of the analysis falls on the Zig and Odin languages. Zig exhibits a low median execution time and a very reduced dispersion. Its boxplot is positioned very closely to C++ implementations (such as V (C Backend)), indicating that the Zig compiler is effective at generating optimized machine code, approaching the performance of traditional systems languages. The narrow interquartile range suggests high predictability in its performance. Odin, although still demonstrating a very competitive performance, has its median positioned at a level higher than Zig and Julia, but below Go and C++ (std::Vector). The dispersion observed for Odin is greater than that of Zig, implying superior variability in execution times across test repetitions. The direct comparison between Zig and Odin reveals that, in this execution time benchmark, Zig stands out as the most efficient of the two. Odin, in turn, proves to be a language with robust performance, but with a consistently higher median execution time.
+The <strong>Figure 2</strong> the focus of the analysis falls on the Zig and Odin languages. Zig exhibits a low median execution time and a very reduced dispersion. Its boxplot is positioned very closely to C++ implementations (such as V (C Backend)), indicating that the Zig compiler is effective at generating optimized machine code, approaching the performance of traditional systems languages. The narrow interquartile range suggests high predictability in its performance. Odin, although still demonstrating a very competitive performance, has its median positioned at a level higher than Zig and Julia, but below Go and C++ (std::Vector). The dispersion observed for Odin is greater than that of Zig, implying superior variability in execution times across test repetitions. The direct comparison between Zig and Odin reveals that, in this execution time benchmark, Zig stands out as the most efficient of the two. Odin, in turn, proves to be a language with robust performance, but with a consistently higher median execution time. Programming Language D performs better than v (Native) and is slightly faster than Go. However, it trails behind the C, C++ (Array), and Zig. We can observe the D box is essentially a flat line that indicates a almost consistent execution time across multiple runs. which appears very stable in this specific test environment unlike Odin or C++ (std::Vector) which show a wider range of variance.
 </p>
 
 
