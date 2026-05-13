@@ -296,6 +296,7 @@ For the software environment, the following resources were used:
 |ODIN        | odin         | [dev-2025-11-nightly](https://odin-lang.org/docs/nightly/) |
 |ZIG        | zig         | [0.16.0-dev.1458+755a3d957](https://github.com/ziglang/zig) |
 |  D      |     ldc2      | [1.42.0](https://github.com/ldc-developers/ldc/releases/) |    
+|  NIM     |     nim      | [2.2.10](https://nim-lang.org/blog/2026/04/24/nim-2210.html) |   
 
 | Language |Program |Iterations |
 |---------| ------- |------- |
