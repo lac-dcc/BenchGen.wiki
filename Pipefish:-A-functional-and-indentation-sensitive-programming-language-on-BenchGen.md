@@ -6,11 +6,11 @@
 
 ## Main Characteristics
 
-Pipefish is primarily a functional language. However, it also provides support for imperative programming through mutable variables and side effects. However other multi-paradigm languages, Pipefish syntactically separates the purely functional parts of a program from its imperative components.
+Pipefish is primarily a functional language. It provides support for imperative programming through mutable variables and side effects; however, unlike "multi-paradigm" languages, Pipefish syntactically and semantically separates the purely functional parts of a program from its imperative components.
 
 ### 1. Architecture: *Functional Core, Imperative Shell*
 
-Pipefish adopts the *Functional Core, Imperative Shell* paradigm. This means that the business logic the rules governing data processing resides in a pure functional core free from side effects. Only the outer layers of the application use an imperative shell to handle input/output (I/O) operations.
+Pipefish adopts the *[Functional Core, Imperative Shell](https://github.com/tim-hardcastle/pipefish/blob/main/docs/functional-core-imperative-shell.md)* paradigm. This means that the business logic the rules governing data processing resides in a pure functional core free from side effects. Only the outer layers of the application use an imperative shell to handle input/output (I/O) operations.
 
 ### 2. Immutability and Value-Based Comparison
 
@@ -56,7 +56,7 @@ The equivalent Pipefish program is:
 
 It is important to note that BenchGen was designed with an imperative logic: the generated benchmarks extensively explore mutability and control flow based on loops. In Pipefish, however, such constructs are not encouraged. Pipefish imposes strict rules regarding immutability and referential transparency, making the generation of synthetic code more challenging than in traditional programming languages.
 
-Furthermore, because Pipefish uses indentation as a fundamental syntactic element, our generator cannot simply produce valid commands; it must precisely manage the spacing and hierarchy of every block. Any failure in indentation management during the recursive expansion of the L-system results in syntax errors. Consequently, adaptations were required to ensure that the generated code is not only functional but also semantically coherent and compliant with the language's indentation sensitive.
+Furthermore, because Pipefish uses indentation as a fundamental syntactic element, our generator cannot simply produce valid commands; it must precisely manage the spacing and hierarchy of every block. Any failure in indentation management during the recursive expansion of the L-system results in syntax errors. Consequently, adaptations were required to ensure that the generated code is not only functional but also semantically coherent and compliant with the language's indentation sensitivity.
 
 # How We Solved the Indentation Challenge
 
