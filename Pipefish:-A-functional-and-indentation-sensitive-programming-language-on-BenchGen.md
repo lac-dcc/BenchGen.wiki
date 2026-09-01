@@ -108,7 +108,8 @@ The following programs were used for the experiments and result collection:
 
 The graph below presents a comparison between six generations of C programs compiled with optimization level `-O0` and six generations of Pipefish bytecode interpreted programs, both following the same execution flow.
 
-![](https://notebook.silvavinicius.com.br/uploads/a3ac221f-2d7e-42f6-aa97-ab9bd850fef6.png)
+<img width="885" height="485" alt="candpipefishet" src="https://github.com/user-attachments/assets/4bb62944-6fcb-442e-93ac-c0fda0599edb" />
+
 
 The C programs were executed using the following command:
 
@@ -122,6 +123,8 @@ The Pipefish programs were executed using:
 pipefish run ex1.pf
 ```
 
+
+
 As expected, the C programs are faster. However, it is important to note that we are comparing a compiled language with bytecode interpreted by a VM. Therefore, Pipefish execution times also include the overhead of parsing and generating the program's intermediate representation.
 
 The results show that C's performance advantage over Pipefish starts at 34% in the first iteration and remains remarkably stable across subsequent iterations, with a variation of only 0.86 percentage points between the highest and lowest observed gains. This stability indicates that the relative efficiency of both languages remains essentially unchanged, even as the program scales and code complexity increases in terms of lines of code.
@@ -131,6 +134,7 @@ Since Pipefish does not yet perform explicit optimizations except for constant f
 On the other hand, when considering code writing efficiency, Pipefish achieves better results than C. For the generated programs, Pipefish exhibits a reduction of 2,620 lines of code in iteration 6, as illustrated by the graph below.
 
 
-![](https://notebook.silvavinicius.com.br/uploads/4fe15048-cb07-47a6-bedd-bd04f0efffa9.png)
+<img width="885" height="485" alt="pipefishandccode" src="https://github.com/user-attachments/assets/d6ae3bb3-87b5-4ae6-aa60-03879a4e5a63" />
+
 
 This is possible because Pipefish provides a syntax that encourages code reuse. In a multi-paradigm language such as C, multiple code fragments inside a function become part of that function itself. In Pipefish, these fragments are often transformed into reusable functions. Example 1 illustrates this behavior with variable initialization. In the C code, variables are declared directly within the function body (lines 4 and 11). In Pipefish, however, an initialization function is created, and only a sequence of function invocations is written on the same line, such as `array1 -> initialize -> insert`, as shown in line 4 of the Pipefish example.
